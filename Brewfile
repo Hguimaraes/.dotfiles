@@ -1,0 +1,15 @@
+# Brewfile — macOS dependencies for these dotfiles.
+# Installed via:  just install-mac  (or: brew bundle)
+#
+# KEEP IN SYNC with install/ubuntu.sh — see CLAUDE.md.
+
+brew "stow"      # symlink manager for the dotfiles packages
+brew "starship"  # cross-shell prompt
+brew "zoxide"    # smarter cd
+brew "eza"       # modern ls (ls/ll/la/tree aliases)
+brew "fzf"       # fuzzy finder (Ctrl-R / Ctrl-T / Alt-C)
+brew "lf"        # terminal file manager (Ctrl-O)
+brew "neovim"    # editor (aliased to vim)
+
+# Nerd Font — required for prompt & icon glyphs
+cask "font-fira-code-nerd-font"

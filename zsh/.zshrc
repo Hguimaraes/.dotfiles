@@ -44,12 +44,56 @@ autoload -Uz compinit
 compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 
 # =========================================================
+# fzf — fuzzy finder (keybindings + completion)
+# =========================================================
+# Ctrl-R fuzzy history, Ctrl-T paste file paths, Alt-C fuzzy cd,
+# and `**<TAB>` completion. Sourced after compinit so fzf's
+# completion can hook into the completion system.
+if command -v fzf >/dev/null 2>&1; then
+  if fzf --zsh >/dev/null 2>&1; then
+    # fzf >= 0.48 ships the integration inline
+    eval "$(fzf --zsh)"
+  else
+    # Older fzf: source the shipped scripts from wherever the OS/package
+    # manager put them (Debian, Homebrew arm64/x86_64, manual install).
+    for _fzf_dir in \
+      /usr/share/doc/fzf/examples \
+      /opt/homebrew/opt/fzf/shell \
+      /usr/local/opt/fzf/shell \
+      "$HOME/.fzf/shell"; do
+      if [[ -f "$_fzf_dir/key-bindings.zsh" ]]; then
+        source "$_fzf_dir/key-bindings.zsh"
+        [[ -f "$_fzf_dir/completion.zsh" ]] && source "$_fzf_dir/completion.zsh"
+        break
+      fi
+    done
+    unset _fzf_dir
+  fi
+fi
+
+# =========================================================
 # Smart directory navigation & lf
 # =========================================================
 
 # lf file icons (only if lf's icon file is present)
 if [[ -f ~/.config/lf/icons ]]; then
   export LF_ICONS=$(tr '\n' ':' < ~/.config/lf/icons)
+fi
+
+# lf: `lfcd` opens lf and, on quit, cd's the shell into lf's last
+# directory. Bound to Ctrl-O so you can jump around visually.
+if command -v lf >/dev/null 2>&1; then
+  lfcd() {
+    local tmp cwd
+    tmp="$(mktemp)"
+    lf -last-dir-path="$tmp" "$@"
+    if [[ -f "$tmp" ]]; then
+      cwd="$(cat "$tmp")"
+      rm -f "$tmp"
+      [[ -d "$cwd" && "$cwd" != "$PWD" ]] && cd "$cwd"
+    fi
+  }
+  bindkey -s '^o' 'lfcd\n'
 fi
 
 # Initialize zoxide

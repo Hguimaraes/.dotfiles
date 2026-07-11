@@ -20,54 +20,97 @@ of `$HOME`. Stowing a package symlinks its files into your home directory.
 Install these before (or after) stowing. The shell config degrades gracefully
 if a tool is missing, but you'll get the full experience with all of them.
 
+- [just](https://github.com/casey/just) — task runner (`just setup`, `just stow`, …)
 - [stow](https://www.gnu.org/software/stow/) — symlink manager
 - [starship](https://starship.rs) — cross-shell prompt
 - [zoxide](https://github.com/ajeetdsouza/zoxide) — smarter `cd`
 - [eza](https://github.com/eza-community/eza) — modern `ls` (used by the `ls`/`ll`/`la`/`tree` aliases)
 - [fzf](https://github.com/junegunn/fzf) — fuzzy finder
+- [lf](https://github.com/gokcehan/lf) — terminal file manager (`Ctrl-O` wrapper)
 - [neovim](https://neovim.io) — editor (aliased to `vim`)
 - A [Nerd Font](https://www.nerdfonts.com) — required for prompt & icon glyphs
 
 ### macOS (Homebrew)
 
 ```sh
-brew install stow starship zoxide eza fzf neovim
+brew install stow starship zoxide eza fzf lf neovim
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install stow zoxide fzf neovim
+sudo apt install stow zoxide fzf lf neovim
 # eza and starship may need their own repos or the install scripts:
 curl -sS https://starship.rs/install.sh | sh
 ```
 
 ## Installation
 
+Common tasks are automated with [`just`](https://github.com/casey/just).
+After cloning, `just setup` installs the right dependencies for your OS and
+symlinks everything:
+
 ```sh
 git clone https://github.com/Hguimaraes/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 
-# Stow individual packages...
-stow zsh
-stow starship
-stow nvim
-stow wezterm
-
-# ...or all of them at once
-stow */
+just setup        # install deps (per-OS) + stow all packages
 ```
+
+Run `just --list` to see every recipe. The useful ones:
+
+| Recipe            | Action                                          |
+| ----------------- | ----------------------------------------------- |
+| `just setup`      | Install dependencies + stow all packages        |
+| `just install`    | Install dependencies only (auto-detects OS)     |
+| `just stow`       | Symlink all packages into `$HOME`               |
+| `just restow`     | Re-symlink after adding files to a package      |
+| `just unstow`     | Remove all symlinks                             |
+| `just update`     | `git pull` then re-stow                          |
+
+Dependencies are defined per-OS in `Brewfile` (macOS) and `install/ubuntu.sh`
+(Ubuntu/Debian). If you don't want `just`, run those directly
+(`brew bundle` / `./install/ubuntu.sh`) and `stow` the packages by hand.
 
 If stow refuses because a real file already exists at the target (e.g. an
 existing `~/.zshrc`), back it up first:
 
 ```sh
 mv ~/.zshrc ~/.zshrc.bak
-stow zsh
+just stow
 ```
 
-To remove a package's symlinks: `stow -D zsh`.
-To restow after adding files: `stow -R zsh`.
+## Usage
+
+Quick reference for the tools wired into the shell.
+
+### Hotkeys
+
+| Key       | Tool | Action                                             |
+| --------- | ---- | -------------------------------------------------- |
+| `Ctrl-R`  | fzf  | Fuzzy search command history                       |
+| `Ctrl-T`  | fzf  | Pick a file/dir path and paste it onto the command |
+| `Alt-C`   | fzf  | Fuzzy `cd` into a subdirectory                     |
+| `**`+`Tab`| fzf  | Fuzzy completion for the current command           |
+| `Ctrl-O`  | lf   | Open lf; on quit, shell `cd`s to lf's last dir     |
+
+Inside fzf: type to filter, `↑`/`↓` to move, `Enter` to select, `Esc` to cancel.
+Inside lf: `j`/`k` move, `l`/`→` enter dir, `h`/`←` go up, `Enter` open, `q` quit.
+
+### Commands & aliases
+
+| Command            | Tool     | Action                                    |
+| ------------------ | -------- | ----------------------------------------- |
+| `z <dir>`          | zoxide   | Jump to a frequently-used directory       |
+| `zi`               | zoxide   | Interactive directory pick (fuzzy)        |
+| `ls`               | eza      | List with icons                           |
+| `ll`               | eza      | Long listing with git status             |
+| `la`               | eza      | Long listing incl. hidden files          |
+| `tree`             | eza      | Recursive tree view                       |
+| `vim`              | neovim   | Open Neovim                               |
+
+The [starship](https://starship.rs) prompt and [zoxide](https://github.com/ajeetdsouza/zoxide)
+history build up automatically as you work — no action needed.
 
 ## Notes
 
