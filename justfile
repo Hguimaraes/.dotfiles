@@ -22,21 +22,21 @@ install:
 install-mac:
     brew bundle --file=Brewfile
 
-# Ubuntu/Debian dependencies (apt + starship).
+# Ubuntu/Debian dependencies (apt + starship, neovim, ghostty).
 install-ubuntu:
     ./install/ubuntu.sh
 
 # Symlink all packages into $HOME.
 stow:
-    stow zsh starship nvim wezterm
+    stow zsh starship nvim ghostty
 
 # Re-symlink after adding files to a package.
 restow:
-    stow -R zsh starship nvim wezterm
+    stow -R zsh starship nvim ghostty
 
 # Remove all symlinks.
 unstow:
-    stow -D zsh starship nvim wezterm
+    stow -D zsh starship nvim ghostty
 
 # Pull latest and re-stow.
 update:

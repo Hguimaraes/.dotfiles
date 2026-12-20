@@ -13,7 +13,7 @@ of `$HOME`. Stowing a package symlinks its files into your home directory.
 | `zsh`       | `~/.zshrc`, `~/.zshenv`    | Zsh shell configuration         |
 | `starship`  | `~/.config/starship.toml`  | [Starship](https://starship.rs) prompt |
 | `nvim`      | `~/.config/nvim/`          | Neovim configuration            |
-| `wezterm`   | `~/.wezterm.lua`           | [WezTerm](https://wezterm.org) terminal config |
+| `ghostty`   | `~/.config/ghostty/config` | [Ghostty](https://ghostty.org) terminal config |
 
 ## Dependencies
 
@@ -28,12 +28,14 @@ if a tool is missing, but you'll get the full experience with all of them.
 - [fzf](https://github.com/junegunn/fzf) — fuzzy finder
 - [lf](https://github.com/gokcehan/lf) — terminal file manager (`Ctrl-O` wrapper)
 - [neovim](https://neovim.io) **0.12+** — editor (aliased to `vim`)
-- A [Nerd Font](https://www.nerdfonts.com) — required for prompt & icon glyphs
+- [Ghostty](https://ghostty.org) — terminal emulator
+- [PlemolJP Console NF](https://github.com/yuru7/PlemolJP) — Nerd Font used by the Ghostty config (prompt & icon glyphs)
 
 ### macOS (Homebrew)
 
 ```sh
 brew install stow starship zoxide eza fzf lf neovim
+brew install --cask ghostty font-plemol-jp-nf
 ```
 
 ### Debian / Ubuntu
@@ -44,6 +46,10 @@ sudo apt install stow zoxide eza fzf lf
 curl -sS https://starship.rs/install.sh | sh
 # apt's neovim is too old (0.9.x on 24.04); install.sh fetches the official
 # release tarball into ~/.local/opt/nvim and links ~/.local/bin/nvim.
+# ghostty isn't in apt on 24.04; use the community snap:
+sudo snap install ghostty --classic
+# PlemolJP isn't in apt; install.sh unzips the Console NF variant from its
+# GitHub release into ~/.local/share/fonts.
 ```
 
 ## Installation
@@ -115,6 +121,13 @@ The [starship](https://starship.rs) prompt and [zoxide](https://github.com/ajeet
 history build up automatically as you work — no action needed.
 
 ## Notes
+
+- **Ghostty** is kept to appearance and notifications only; panes, tabs and
+  sessions are left to the multiplexer running inside it. Reload the config
+  with `Ctrl+Shift+,` (Linux) / `Cmd+Shift+,` (macOS). List themes with
+  `ghostty +list-themes`. The `Solarized Dark - Vivid` theme in
+  `ghostty/.config/ghostty/themes/` is copied from
+  [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles).
 
 - **XDG base directories** are set in `zsh/.zshenv`, so config/cache/data/state
   live under `~/.config`, `~/.cache`, `~/.local/share`, and `~/.local/state`.

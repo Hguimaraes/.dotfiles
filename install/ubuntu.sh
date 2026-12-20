@@ -5,12 +5,16 @@
 # KEEP IN SYNC with ../Brewfile — see CLAUDE.md.
 set -euo pipefail
 
-# In apt (Ubuntu 24.04+). starship and neovim are handled separately below.
-APT_PKGS=(stow zoxide eza fzf lf)
+# In apt (Ubuntu 24.04+). starship, neovim, ghostty and the font are handled
+# separately below. unzip + fontconfig are needed for the font install.
+APT_PKGS=(stow zoxide eza fzf lf unzip fontconfig)
 
 # Minimum Neovim version; apt's package is too old, so we use the official
 # release tarball when the installed nvim is missing or older than this.
 NVIM_MIN_VERSION="0.12.0"
+
+# PlemolJP Nerd Font release to install (matches Brewfile's font-plemol-jp-nf).
+PLEMOLJP_VERSION="3.1.0"
 
 echo ":: Updating apt..."
 sudo apt update
@@ -46,4 +50,28 @@ if [[ -z "$current_nvim" ]] || \
   echo ":: neovim $("$HOME/.local/bin/nvim" --version | head -n1) installed to ~/.local/bin/nvim"
 fi
 
-echo "!! Nerd Font not installed automatically — grab one from https://www.nerdfonts.com"
+# ghostty: not in apt on 24.04; use the community-maintained classic snap
+# (listed in Ghostty's install docs).
+if ! command -v ghostty >/dev/null 2>&1; then
+  if command -v snap >/dev/null 2>&1; then
+    echo ":: Installing ghostty (snap, not in apt)..."
+    sudo snap install ghostty --classic
+  else
+    echo "!! snap not available; install ghostty manually: https://ghostty.org/docs/install/binary"
+  fi
+fi
+
+# PlemolJP Console NF: not in apt; install the Console NF variant from the
+# GitHub release into ~/.local/share/fonts.
+# (fc-list's own pattern match: piping into `grep -q` SIGPIPEs under pipefail.)
+if [[ -z "$(fc-list "PlemolJP Console NF")" ]]; then
+  echo ":: Installing PlemolJP Console NF v${PLEMOLJP_VERSION} (not in apt)..."
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/plemoljp.zip" \
+    "https://github.com/yuru7/PlemolJP/releases/download/v${PLEMOLJP_VERSION}/PlemolJP_NF_v${PLEMOLJP_VERSION}.zip"
+  font_dir="$HOME/.local/share/fonts/PlemolJP"
+  mkdir -p "$font_dir"
+  unzip -joq "$tmp/plemoljp.zip" "*/PlemolJPConsole_NF/*.ttf" -d "$font_dir"
+  rm -rf "$tmp"
+  fc-cache -f "$font_dir"
+fi
