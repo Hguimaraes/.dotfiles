@@ -27,7 +27,7 @@ if a tool is missing, but you'll get the full experience with all of them.
 - [eza](https://github.com/eza-community/eza) — modern `ls` (used by the `ls`/`ll`/`la`/`tree` aliases)
 - [fzf](https://github.com/junegunn/fzf) — fuzzy finder
 - [lf](https://github.com/gokcehan/lf) — terminal file manager (`Ctrl-O` wrapper)
-- [neovim](https://neovim.io) — editor (aliased to `vim`)
+- [neovim](https://neovim.io) **0.12+** — editor (aliased to `vim`)
 - A [Nerd Font](https://www.nerdfonts.com) — required for prompt & icon glyphs
 
 ### macOS (Homebrew)
@@ -39,9 +39,11 @@ brew install stow starship zoxide eza fzf lf neovim
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install stow zoxide fzf lf neovim
-# eza and starship may need their own repos or the install scripts:
+sudo apt install stow zoxide eza fzf lf
+# starship isn't in apt; use the official installer:
 curl -sS https://starship.rs/install.sh | sh
+# apt's neovim is too old (0.9.x on 24.04); install.sh fetches the official
+# release tarball into ~/.local/opt/nvim and links ~/.local/bin/nvim.
 ```
 
 ## Installation
