@@ -35,14 +35,14 @@ if a tool is missing, but you'll get the full experience with all of them.
 ### macOS (Homebrew)
 
 ```sh
-brew install git stow starship zoxide eza fzf lf neovim
+brew install just git stow starship zoxide eza fzf lf neovim
 brew install --cask ghostty font-plemol-jp-nf
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install git stow zoxide eza fzf lf
+sudo apt install just git stow zoxide eza fzf lf
 # starship isn't in apt; use the official installer:
 curl -sS https://starship.rs/install.sh | sh
 # apt's neovim is too old (0.9.x on 24.04); install.sh fetches the official
@@ -65,6 +65,11 @@ cd ~/.dotfiles
 
 just setup        # install deps (per-OS) + stow all packages
 ```
+
+`just` itself has to exist first. Either install it (`brew install just` /
+`sudo apt install just`), or run the OS installer directly
+(`brew bundle` / `./install/ubuntu.sh`), which installs `just` with everything
+else, then run `just stow`.
 
 Run `just --list` to see every recipe. The useful ones:
 

@@ -7,7 +7,7 @@ set -euo pipefail
 
 # In apt (Ubuntu 24.04+). starship, neovim, ghostty and the font are handled
 # separately below. unzip + fontconfig are needed for the font install.
-APT_PKGS=(git stow zoxide eza fzf lf unzip fontconfig)
+APT_PKGS=(just git stow zoxide eza fzf lf unzip fontconfig)
 
 # Minimum Neovim version; apt's package is too old, so we use the official
 # release tarball when the installed nvim is missing or older than this.

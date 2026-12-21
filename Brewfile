@@ -3,6 +3,7 @@
 #
 # KEEP IN SYNC with install/ubuntu.sh — see CLAUDE.md.
 
+brew "just"      # task runner (justfile recipes)
 brew "git"       # needed by nvim's built-in plugin manager (vim.pack)
 brew "stow"      # symlink manager for the dotfiles packages
 brew "starship"  # cross-shell prompt
