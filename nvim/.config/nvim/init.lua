@@ -68,3 +68,44 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Not <Esc><Esc>: TUIs like Claude Code use Esc to interrupt and Esc Esc to
 -- rewind, and a mapping on Esc would delay or swallow those keys.
 vim.keymap.set("t", [[<C-\><C-\>]], [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+
+-- Plugins ------------------------------------------------------------------
+-- Managed by the built-in vim.pack (0.12+), which clones with git. Versions
+-- are pinned in nvim-pack-lock.json; update with :lua vim.pack.update().
+if vim.fn.executable("git") == 1 then
+  vim.pack.add({
+    "https://github.com/lewis6991/gitsigns.nvim",
+  }, { confirm = false })
+end
+
+-- gitsigns: mark changed lines and stage/reset hunk by hunk — handy for
+-- reviewing what Claude changed before committing.
+local has_gitsigns, gitsigns = pcall(require, "gitsigns")
+if has_gitsigns then
+  gitsigns.setup({
+    on_attach = function(bufnr)
+      local function map(mode, lhs, rhs, desc)
+        vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+      end
+      local function range() return { vim.fn.line("."), vim.fn.line("v") } end
+
+      -- ]c / [c jump between hunks (native diff motions in diff mode).
+      map("n", "]c", function()
+        if vim.wo.diff then vim.cmd.normal({ "]c", bang = true }) else gitsigns.nav_hunk("next") end
+      end, "Next hunk")
+      map("n", "[c", function()
+        if vim.wo.diff then vim.cmd.normal({ "[c", bang = true }) else gitsigns.nav_hunk("prev") end
+      end, "Previous hunk")
+
+      map("n", "<leader>hs", gitsigns.stage_hunk, "Stage/unstage hunk")
+      map("n", "<leader>hr", gitsigns.reset_hunk, "Reset hunk")
+      map("x", "<leader>hs", function() gitsigns.stage_hunk(range()) end, "Stage selected lines")
+      map("x", "<leader>hr", function() gitsigns.reset_hunk(range()) end, "Reset selected lines")
+      map("n", "<leader>hS", gitsigns.stage_buffer, "Stage buffer")
+      map("n", "<leader>hR", gitsigns.reset_buffer, "Reset buffer")
+      map("n", "<leader>hp", gitsigns.preview_hunk, "Preview hunk")
+      map("n", "<leader>hb", function() gitsigns.blame_line({ full = true }) end, "Blame line")
+      map({ "o", "x" }, "ih", gitsigns.select_hunk, "Hunk text object")
+    end,
+  })
+end

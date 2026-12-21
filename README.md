@@ -21,6 +21,7 @@ Install these before (or after) stowing. The shell config degrades gracefully
 if a tool is missing, but you'll get the full experience with all of them.
 
 - [just](https://github.com/casey/just) — task runner (`just setup`, `just stow`, …)
+- [git](https://git-scm.com) — used by Neovim's built-in plugin manager (`vim.pack`)
 - [stow](https://www.gnu.org/software/stow/) — symlink manager
 - [starship](https://starship.rs) — cross-shell prompt
 - [zoxide](https://github.com/ajeetdsouza/zoxide) — smarter `cd`
@@ -34,14 +35,14 @@ if a tool is missing, but you'll get the full experience with all of them.
 ### macOS (Homebrew)
 
 ```sh
-brew install stow starship zoxide eza fzf lf neovim
+brew install git stow starship zoxide eza fzf lf neovim
 brew install --cask ghostty font-plemol-jp-nf
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install stow zoxide eza fzf lf
+sudo apt install git stow zoxide eza fzf lf
 # starship isn't in apt; use the official installer:
 curl -sS https://starship.rs/install.sh | sh
 # apt's neovim is too old (0.9.x on 24.04); install.sh fetches the official
@@ -130,6 +131,14 @@ Leader is `Space`.
 | `<leader>cf`  | normal        | Copy `@path` reference (for a Claude Code prompt)        |
 | `<leader>cr`  | normal/visual | Copy `@path#L10-20` reference for the line or selection  |
 | `Ctrl-\ Ctrl-\` | terminal    | Leave terminal mode (e.g. Claude Code in `:terminal`)    |
+| `]c` / `[c`   | normal        | Next / previous git hunk (gitsigns)                      |
+| `<leader>hp`  | normal        | Preview hunk diff                                        |
+| `<leader>hs`  | normal/visual | Stage (or unstage) hunk / selected lines                 |
+| `<leader>hr`  | normal/visual | Reset hunk / selected lines to the index                 |
+| `<leader>hS`  | normal        | Stage whole buffer                                       |
+| `<leader>hR`  | normal        | Reset whole buffer                                       |
+| `<leader>hb`  | normal        | Blame current line                                       |
+| `ih`          | op/visual     | Hunk text object (e.g. `dih`, `vih`)                     |
 
 References are relative to Neovim's working directory, so start `nvim` and
 `claude` from the same project root.
@@ -149,6 +158,11 @@ history build up automatically as you work — no action needed.
 - **Neovim** reloads buffers automatically when a file changes on disk (e.g.
   edited by Claude Code or git). Undo history survives the reload, so `u`
   reverts an external edit in that buffer.
+
+- **Neovim plugins** are managed by the built-in `vim.pack` (no plugin
+  manager to install). They're cloned on first launch, pinned in
+  `nvim/.config/nvim/nvim-pack-lock.json`; update with
+  `:lua vim.pack.update()`. Without `git`, Neovim starts without plugins.
 
 - **XDG base directories** are set in `zsh/.zshenv`, so config/cache/data/state
   live under `~/.config`, `~/.cache`, `~/.local/share`, and `~/.local/state`.
