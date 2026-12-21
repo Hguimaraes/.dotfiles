@@ -75,6 +75,7 @@ vim.keymap.set("t", [[<C-\><C-\>]], [[<C-\><C-n>]], { desc = "Exit terminal mode
 if vim.fn.executable("git") == 1 then
   vim.pack.add({
     "https://github.com/lewis6991/gitsigns.nvim",
+    "https://github.com/sindrets/diffview.nvim",
   }, { confirm = false })
 end
 
@@ -108,4 +109,20 @@ if has_gitsigns then
       map({ "o", "x" }, "ih", gitsigns.select_hunk, "Hunk text object")
     end,
   })
+end
+
+-- diffview: side-by-side review of every changed file at once (e.g. after
+-- Claude touched several files), plus per-file git history.
+local has_diffview, diffview = pcall(require, "diffview")
+if has_diffview then
+  diffview.setup({ use_icons = false }) -- icons would need nvim-web-devicons
+  vim.keymap.set("n", "<leader>gd", function()
+    if require("diffview.lib").get_current_view() then
+      vim.cmd("DiffviewClose")
+    else
+      vim.cmd("DiffviewOpen")
+    end
+  end, { desc = "Toggle diff view of working tree" })
+  vim.keymap.set("n", "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Git history of current file" })
+  vim.keymap.set("n", "<leader>gH", "<cmd>DiffviewFileHistory<cr>", { desc = "Git history of repo" })
 end

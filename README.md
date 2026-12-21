@@ -139,6 +139,9 @@ Leader is `Space`.
 | `<leader>hR`  | normal        | Reset whole buffer                                       |
 | `<leader>hb`  | normal        | Blame current line                                       |
 | `ih`          | op/visual     | Hunk text object (e.g. `dih`, `vih`)                     |
+| `<leader>gd`  | normal        | Toggle side-by-side diff of all changes (diffview)       |
+| `<leader>gh`  | normal        | Git history of the current file                          |
+| `<leader>gH`  | normal        | Git history of the repo                                  |
 
 References are relative to Neovim's working directory, so start `nvim` and
 `claude` from the same project root.
