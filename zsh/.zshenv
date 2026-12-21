@@ -11,3 +11,9 @@ export GPG_TTY=$(tty)
 
 # Path
 export PATH="$HOME/.local/bin:$PATH"
+
+# Editor — used by git, Claude Code's Ctrl-G prompt editor, etc.
+if command -v nvim >/dev/null 2>&1; then
+  export EDITOR=nvim
+  export VISUAL=nvim
+fi

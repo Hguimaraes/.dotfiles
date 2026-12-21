@@ -117,6 +117,10 @@ Inside lf: `j`/`k` move, `l`/`→` enter dir, `h`/`←` go up, `Enter` open, `q`
 | `tree`             | eza      | Recursive tree view                       |
 | `vim`              | neovim   | Open Neovim                               |
 
+`EDITOR`/`VISUAL` are set to `nvim` (in `zsh/.zshenv`) when it's installed, so
+git and Claude Code use it. In Claude Code, `Ctrl-G` opens the current prompt
+in Neovim for long edits; save and quit to send it back.
+
 ### Neovim keymaps
 
 Leader is `Space`.

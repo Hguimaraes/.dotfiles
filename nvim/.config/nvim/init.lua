@@ -51,3 +51,15 @@ local function copy_ref(with_lines)
 end
 vim.keymap.set("n", "<leader>cf", function() copy_ref(false) end, { desc = "Copy @file reference" })
 vim.keymap.set({ "n", "x" }, "<leader>cr", function() copy_ref(true) end, { desc = "Copy @file#L reference" })
+
+-- Prose settings for markdown (CLAUDE.md, READMEs, notes) and commit
+-- messages: soft-wrap at word boundaries and spell-check.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("prose", { clear = true }),
+  pattern = { "markdown", "gitcommit" },
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.spell = true
+  end,
+})
