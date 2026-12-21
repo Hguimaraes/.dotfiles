@@ -14,6 +14,7 @@ of `$HOME`. Stowing a package symlinks its files into your home directory.
 | `starship`  | `~/.config/starship.toml`  | [Starship](https://starship.rs) prompt |
 | `nvim`      | `~/.config/nvim/`          | Neovim configuration            |
 | `ghostty`   | `~/.config/ghostty/config` | [Ghostty](https://ghostty.org) terminal config |
+| `claude`    | `~/.claude/CLAUDE.md`      | Global [Claude Code](https://claude.com/claude-code) instructions |
 
 ## Dependencies
 

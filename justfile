@@ -26,17 +26,20 @@ install-mac:
 install-ubuntu:
     ./install/ubuntu.sh
 
-# Symlink all packages into $HOME.
+# Symlink all packages into $HOME. ~/.claude must be a real dir, or stow
+# would link the whole dir into the repo (and Claude's state with it).
 stow:
-    stow zsh starship nvim ghostty
+    mkdir -p ~/.claude
+    stow zsh starship nvim ghostty claude
 
 # Re-symlink after adding files to a package.
 restow:
-    stow -R zsh starship nvim ghostty
+    mkdir -p ~/.claude
+    stow -R zsh starship nvim ghostty claude
 
 # Remove all symlinks.
 unstow:
-    stow -D zsh starship nvim ghostty
+    stow -D zsh starship nvim ghostty claude
 
 # Pull latest and re-stow.
 update:
