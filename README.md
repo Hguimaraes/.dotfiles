@@ -129,6 +129,7 @@ Leader is `Space`.
 | ------------- | ------------- | -------------------------------------------------------- |
 | `<leader>cf`  | normal        | Copy `@path` reference (for a Claude Code prompt)        |
 | `<leader>cr`  | normal/visual | Copy `@path#L10-20` reference for the line or selection  |
+| `Ctrl-\ Ctrl-\` | terminal    | Leave terminal mode (e.g. Claude Code in `:terminal`)    |
 
 References are relative to Neovim's working directory, so start `nvim` and
 `claude` from the same project root.

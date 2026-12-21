@@ -63,3 +63,8 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.spell = true
   end,
 })
+
+-- Leave terminal mode with <C-\><C-\> (the built-in <C-\><C-n> is awkward).
+-- Not <Esc><Esc>: TUIs like Claude Code use Esc to interrupt and Esc Esc to
+-- rewind, and a mapping on Esc would delay or swallow those keys.
+vim.keymap.set("t", [[<C-\><C-\>]], [[<C-\><C-n>]], { desc = "Exit terminal mode" })
