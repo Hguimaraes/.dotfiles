@@ -129,6 +129,10 @@ history build up automatically as you work — no action needed.
   `ghostty/.config/ghostty/themes/` is copied from
   [craftzdog/dotfiles](https://github.com/craftzdog/dotfiles).
 
+- **Neovim** reloads buffers automatically when a file changes on disk (e.g.
+  edited by Claude Code or git). Undo history survives the reload, so `u`
+  reverts an external edit in that buffer.
+
 - **XDG base directories** are set in `zsh/.zshenv`, so config/cache/data/state
   live under `~/.config`, `~/.cache`, `~/.local/share`, and `~/.local/state`.
 - Zsh history is stored at `~/.local/state/zsh/history`; the completion cache at
