@@ -12,6 +12,7 @@ brew "eza"       # modern ls (ls/ll/la/tree aliases)
 brew "fzf"       # fuzzy finder (Ctrl-R / Ctrl-T / Alt-C)
 brew "lf"        # terminal file manager (Ctrl-O)
 brew "neovim"    # editor (aliased to vim); needs >= 0.12, brew ships latest stable
+brew "tree-sitter-cli" # builds nvim-treesitter parsers; needs >= 0.26.1
 
 # Terminal emulator
 cask "ghostty"

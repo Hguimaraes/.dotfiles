@@ -8,6 +8,10 @@
       "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "nvim-treesitter": {
+      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
     "solarized-osaka.nvim": {
       "rev": "a21176efde15fab21fabda0bf2ba123ed6d7332d",
       "src": "https://github.com/craftzdog/solarized-osaka.nvim"

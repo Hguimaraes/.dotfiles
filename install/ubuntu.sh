@@ -5,13 +5,19 @@
 # KEEP IN SYNC with ../Brewfile — see CLAUDE.md.
 set -euo pipefail
 
-# In apt (Ubuntu 24.04+). starship, neovim, ghostty and the font are handled
-# separately below. unzip + fontconfig are needed for the font install.
-APT_PKGS=(just git stow zoxide eza fzf lf unzip fontconfig)
+# In apt (Ubuntu 24.04+). starship, neovim, tree-sitter, ghostty and the font
+# are handled separately below. unzip + fontconfig are needed for the font
+# install; build-essential provides the C compiler nvim-treesitter builds
+# parsers with.
+APT_PKGS=(just git stow zoxide eza fzf lf unzip fontconfig build-essential)
 
 # Minimum Neovim version; apt's package is too old, so we use the official
 # release tarball when the installed nvim is missing or older than this.
 NVIM_MIN_VERSION="0.12.0"
+
+# Minimum tree-sitter CLI version for nvim-treesitter (main branch). apt's
+# tree-sitter-cli is too old (0.20.x on 24.04), so we use the release binary.
+TREE_SITTER_MIN_VERSION="0.26.1"
 
 # PlemolJP Nerd Font release to install (matches Brewfile's font-plemol-jp-nf).
 PLEMOLJP_VERSION="3.1.0"
@@ -48,6 +54,26 @@ if [[ -z "$current_nvim" ]] || \
   rm -rf "$tmp"
   ln -sf "$HOME/.local/opt/nvim/bin/nvim" "$HOME/.local/bin/nvim"
   echo ":: neovim $("$HOME/.local/bin/nvim" --version | head -n1) installed to ~/.local/bin/nvim"
+fi
+
+# tree-sitter CLI: official release binary -> ~/.local/bin/tree-sitter.
+# nvim-treesitter uses it to build parsers (e.g. Python).
+ts_version() { tree-sitter --version 2>/dev/null | awk '{print $2}'; }
+current_ts="$(ts_version || true)"
+if [[ -z "$current_ts" ]] || \
+   [[ "$(printf '%s\n' "$TREE_SITTER_MIN_VERSION" "$current_ts" | sort -V | head -n1)" != "$TREE_SITTER_MIN_VERSION" ]]; then
+  case "$(uname -m)" in
+    x86_64)        ts_arch=x64 ;;
+    aarch64|arm64) ts_arch=arm64 ;;
+    *) echo "!! Unsupported arch for tree-sitter binary: $(uname -m)"; exit 1 ;;
+  esac
+  echo ":: Installing latest tree-sitter CLI (found: ${current_ts:-none}, need >= $TREE_SITTER_MIN_VERSION)..."
+  mkdir -p "$HOME/.local/bin"
+  curl -fsSL "https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-sitter-linux-${ts_arch}.gz" \
+    | gunzip > "$HOME/.local/bin/tree-sitter.tmp"
+  chmod +x "$HOME/.local/bin/tree-sitter.tmp"
+  mv "$HOME/.local/bin/tree-sitter.tmp" "$HOME/.local/bin/tree-sitter"
+  echo ":: $("$HOME/.local/bin/tree-sitter" --version) installed to ~/.local/bin/tree-sitter"
 fi
 
 # ghostty: not in apt on 24.04; use the community-maintained classic snap

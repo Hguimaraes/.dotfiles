@@ -29,24 +29,27 @@ if a tool is missing, but you'll get the full experience with all of them.
 - [fzf](https://github.com/junegunn/fzf) — fuzzy finder
 - [lf](https://github.com/gokcehan/lf) — terminal file manager (`Ctrl-O` wrapper)
 - [neovim](https://neovim.io) **0.12+** — editor (aliased to `vim`)
+- [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) **0.26.1+** and a C compiler — build Neovim's Treesitter parsers (Python highlighting)
 - [Ghostty](https://ghostty.org) — terminal emulator
 - [PlemolJP Console NF](https://github.com/yuru7/PlemolJP) — Nerd Font used by the Ghostty config (prompt & icon glyphs)
 
 ### macOS (Homebrew)
 
 ```sh
-brew install just git stow starship zoxide eza fzf lf neovim
+brew install just git stow starship zoxide eza fzf lf neovim tree-sitter-cli
 brew install --cask ghostty font-plemol-jp-nf
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install just git stow zoxide eza fzf lf
+sudo apt install just git stow zoxide eza fzf lf build-essential
 # starship isn't in apt; use the official installer:
 curl -sS https://starship.rs/install.sh | sh
 # apt's neovim is too old (0.9.x on 24.04); install.sh fetches the official
 # release tarball into ~/.local/opt/nvim and links ~/.local/bin/nvim.
+# apt's tree-sitter-cli is too old (0.20.x on 24.04); install.sh downloads the
+# official release binary into ~/.local/bin/tree-sitter.
 # ghostty isn't in apt on 24.04; use the community snap:
 sudo snap install ghostty --classic
 # PlemolJP isn't in apt; install.sh unzips the Console NF variant from its
@@ -176,6 +179,13 @@ history build up automatically as you work — no action needed.
   [solarized-osaka](https://github.com/craftzdog/solarized-osaka.nvim), which
   matches the Ghostty theme. It's transparent, so Ghostty's background shows
   through. If the plugin is missing, Neovim uses its default scheme.
+
+- **Treesitter** highlighting is enabled for Python via
+  [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter). The
+  parser is built in the background on first launch (reopen the file once it
+  reports "Language installed"); updating the plugin rebuilds parsers. To add
+  a language, append it to `ts_langs` in `init.lua`. Without the tree-sitter
+  CLI or a C compiler, Python keeps Neovim's regex highlighting.
 
 - **XDG base directories** are set in `zsh/.zshenv`, so config/cache/data/state
   live under `~/.config`, `~/.cache`, `~/.local/share`, and `~/.local/state`.

@@ -73,12 +73,40 @@ vim.keymap.set("t", [[<C-\><C-\>]], [[<C-\><C-n>]], { desc = "Exit terminal mode
 -- Managed by the built-in vim.pack (0.12+), which clones with git. Versions
 -- are pinned in nvim-pack-lock.json; update with :lua vim.pack.update().
 if vim.fn.executable("git") == 1 then
+  -- nvim-treesitter's parsers must be rebuilt when the plugin updates
+  -- (lazy.nvim's `build = ":TSUpdate"`). Registered before vim.pack.add().
+  vim.api.nvim_create_autocmd("PackChanged", {
+    group = vim.api.nvim_create_augroup("pack_hooks", { clear = true }),
+    callback = function(ev)
+      if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+        if not ev.data.active then vim.cmd.packadd("nvim-treesitter") end
+        vim.cmd("TSUpdate")
+      end
+    end,
+  })
+
   vim.pack.add({
     "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/sindrets/diffview.nvim",
     "https://github.com/craftzdog/solarized-osaka.nvim",
+    "https://github.com/nvim-treesitter/nvim-treesitter",
   }, { confirm = false })
 end
+
+-- Treesitter highlighting for languages whose parsers Neovim doesn't bundle
+-- (it ships only c, lua, vim, vimdoc, query, markdown). nvim-treesitter
+-- builds missing parsers in the background, which needs the tree-sitter CLI
+-- and a C compiler; without them these languages keep regex highlighting.
+local ts_langs = { "python" }
+local has_ts, ts = pcall(require, "nvim-treesitter")
+if has_ts and vim.fn.executable("tree-sitter") == 1 and vim.fn.executable("cc") == 1 then
+  ts.install(ts_langs) -- no-op once installed
+end
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+  pattern = ts_langs,
+  callback = function(ev) pcall(vim.treesitter.start, ev.buf) end,
+})
 
 -- Colorscheme: solarized-osaka, matching Ghostty's "Solarized Dark - Vivid"
 -- (same author). Transparent so Ghostty's background shows through. Falls
