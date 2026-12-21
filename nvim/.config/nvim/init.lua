@@ -76,7 +76,17 @@ if vim.fn.executable("git") == 1 then
   vim.pack.add({
     "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/sindrets/diffview.nvim",
+    "https://github.com/craftzdog/solarized-osaka.nvim",
   }, { confirm = false })
+end
+
+-- Colorscheme: solarized-osaka, matching Ghostty's "Solarized Dark - Vivid"
+-- (same author). Transparent so Ghostty's background shows through. Falls
+-- back to the built-in default scheme if the plugin isn't installed.
+local has_osaka, osaka = pcall(require, "solarized-osaka")
+if has_osaka then
+  osaka.setup({ transparent = true })
+  vim.cmd.colorscheme("solarized-osaka")
 end
 
 -- gitsigns: mark changed lines and stage/reset hunk by hunk — handy for

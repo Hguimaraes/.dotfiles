@@ -172,6 +172,11 @@ history build up automatically as you work — no action needed.
   `nvim/.config/nvim/nvim-pack-lock.json`; update with
   `:lua vim.pack.update()`. Without `git`, Neovim starts without plugins.
 
+- **Neovim colorscheme** is
+  [solarized-osaka](https://github.com/craftzdog/solarized-osaka.nvim), which
+  matches the Ghostty theme. It's transparent, so Ghostty's background shows
+  through. If the plugin is missing, Neovim uses its default scheme.
+
 - **XDG base directories** are set in `zsh/.zshenv`, so config/cache/data/state
   live under `~/.config`, `~/.cache`, `~/.local/share`, and `~/.local/state`.
 - Zsh history is stored at `~/.local/state/zsh/history`; the completion cache at
