@@ -108,13 +108,17 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev) pcall(vim.treesitter.start, ev.buf) end,
 })
 
--- Colorscheme: solarized-osaka, matching Ghostty's "Solarized Dark - Vivid"
--- (same author). Transparent so Ghostty's background shows through. Falls
--- back to the built-in default scheme if the plugin isn't installed.
+-- Colorscheme: solarized-osaka's vivid style, the palette Ghostty's
+-- "Solarized Dark - Vivid" theme is built from (same author). The vivid
+-- variant is always dark; plain `solarized-osaka` follows 'background',
+-- which Neovim guesses from the terminal and can get wrong inside a
+-- multiplexer (herdr/tmux), switching to the light theme. Transparent so
+-- Ghostty's background shows through. Falls back to the built-in default
+-- scheme if the plugin isn't installed.
 local has_osaka, osaka = pcall(require, "solarized-osaka")
 if has_osaka then
   osaka.setup({ transparent = true })
-  vim.cmd.colorscheme("solarized-osaka")
+  vim.cmd.colorscheme("solarized-osaka-vivid")
 end
 
 -- gitsigns: mark changed lines and stage/reset hunk by hunk — handy for
