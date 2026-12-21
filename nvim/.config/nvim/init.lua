@@ -27,3 +27,27 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeav
     if vim.fn.getcmdwintype() == "" then vim.cmd("silent! checktime") end
   end,
 })
+
+-- Copy a Claude Code file reference (@path#L10-20) for pasting into a prompt.
+-- The path is relative to Neovim's cwd, so run nvim and claude from the
+-- same project root. Falls back to the unnamed register without a clipboard.
+local function copy_ref(with_lines)
+  local path = vim.fn.expand("%:.")
+  if path == "" then
+    return vim.notify("Buffer has no file", vim.log.levels.WARN)
+  end
+  local ref = "@" .. path
+  if with_lines then
+    local first, last = vim.fn.line("v"), vim.fn.line(".")
+    if first > last then first, last = last, first end
+    ref = ref .. "#L" .. first .. (first ~= last and "-" .. last or "")
+  end
+  vim.fn.setreg('"', ref)
+  if vim.fn.has("clipboard") == 1 then vim.fn.setreg("+", ref) end
+  if vim.fn.mode():match("[vV\22]") then
+    vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
+  end
+  vim.notify("Copied " .. ref)
+end
+vim.keymap.set("n", "<leader>cf", function() copy_ref(false) end, { desc = "Copy @file reference" })
+vim.keymap.set({ "n", "x" }, "<leader>cr", function() copy_ref(true) end, { desc = "Copy @file#L reference" })

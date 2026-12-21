@@ -117,6 +117,18 @@ Inside lf: `j`/`k` move, `l`/`→` enter dir, `h`/`←` go up, `Enter` open, `q`
 | `tree`             | eza      | Recursive tree view                       |
 | `vim`              | neovim   | Open Neovim                               |
 
+### Neovim keymaps
+
+Leader is `Space`.
+
+| Key           | Mode          | Action                                                   |
+| ------------- | ------------- | -------------------------------------------------------- |
+| `<leader>cf`  | normal        | Copy `@path` reference (for a Claude Code prompt)        |
+| `<leader>cr`  | normal/visual | Copy `@path#L10-20` reference for the line or selection  |
+
+References are relative to Neovim's working directory, so start `nvim` and
+`claude` from the same project root.
+
 The [starship](https://starship.rs) prompt and [zoxide](https://github.com/ajeetdsouza/zoxide)
 history build up automatically as you work — no action needed.
 
